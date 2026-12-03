@@ -30,6 +30,8 @@ services:
     container_name: finance_bot_redis
     restart: unless-stopped
     command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-change_me_in_production}
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-change_me_in_production}
     volumes:
       - redis_data:/data
     # ports:
@@ -37,7 +39,7 @@ services:
     networks:
       - finance_bot_network
     healthcheck:
-      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      test: ["CMD-SHELL", "test \"$$(redis-cli --raw ping)\" = PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
