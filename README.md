@@ -18,9 +18,11 @@ regression tests. It was added on 3 December 2026.
 - [Regression tests](tests/test_user_statistics.py)
 - [CI runs](https://github.com/RibasomR/finance-bot/actions/workflows/test-database.yml)
 
-Run the standalone example from the repository root:
+Run the reporting exercise from a fresh clone:
 
 ```bash
+git clone https://github.com/RibasomR/finance-bot.git
+cd finance-bot
 uv run --python 3.12 --with-requirements requirements-test.txt python -m examples.reporting_exercise
 ```
 
