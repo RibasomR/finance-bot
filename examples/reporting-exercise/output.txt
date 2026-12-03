@@ -1,0 +1,11 @@
+Alice | all dates
+  income: 16000.00 RUB, 100.00 USD | transactions: 3
+  expense: 3000.00 RUB, 20.00 USD | transactions: 3
+
+Bob | all dates
+  income: 999.00 USD | transactions: 1
+  expense: 3.00 RUB | transactions: 1
+
+Alice | 2026-01-01 through 2026-01-20
+  income: 15000.00 RUB, 100.00 USD | transactions: 2
+  expense: 2500.00 RUB, 20.00 USD | transactions: 2

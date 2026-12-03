@@ -1,0 +1,6 @@
+# Only the dependencies imported by the database layer under test.
+aiosqlite==0.21.0
+sqlalchemy[asyncio]==2.0.35
+pydantic==2.9.2
+pydantic-settings==2.5.2
+loguru==0.7.2

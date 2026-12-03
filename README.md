@@ -1,31 +1,34 @@
-<h1 align="center">💰 Finance Bot — Personal Finance Tracker for Telegram</h1>
+# Finance Bot
 
-<p align="center">
-  <strong>Track expenses with voice messages. Just say it — the bot gets it.</strong><br>
-  AI parses your voice into structured transactions. Supports any OpenAI-compatible provider.
-</p>
+An async Python Telegram application for recording income and expenses from text
+and voice messages. SQLAlchemy stores transactions by user, category and
+currency. The application supports SQLite for development and PostgreSQL for
+production, with Alembic migrations.
 
-<p align="center">
-  <a href="#how-it-works">How It Works</a> •
-  <a href="#features">Features</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#configuration">Configuration</a> •
-  <a href="#license">License</a>
-</p>
+## Backend practice exercise
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.10+-blue?logo=python&logoColor=white&style=for-the-badge" alt="Python">
-  <img src="https://img.shields.io/badge/Telegram-Bot-blue?logo=telegram&logoColor=white&style=for-the-badge" alt="Telegram">
-  <img src="https://img.shields.io/badge/AI-OpenAI--Compatible-purple?logo=openai&logoColor=white&style=for-the-badge" alt="AI">
-  <img src="https://img.shields.io/badge/Docker-Ready-blue?logo=docker&logoColor=white&style=for-the-badge" alt="Docker">
-  <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License">
-</p>
+Start with the [multi-currency reporting exercise](examples/reporting-exercise/README.md)
+for a small, runnable view of the database layer. The exercise includes a task,
+eight synthetic records, the actual reporting query, captured results and
+regression tests. It was added on 3 December 2026.
 
----
+- [Task, expected behavior and captured output](examples/reporting-exercise/README.md)
+- [Runnable example](examples/reporting_exercise.py)
+- [SQLAlchemy aggregation](bot/services/database.py#L614-L669)
+- [Regression tests](tests/test_user_statistics.py)
+- [CI runs](https://github.com/RibasomR/finance-bot/actions/workflows/test-database.yml)
 
-You spend money every day but never know where it goes. Opening a banking app, scrolling through transactions, trying to categorize them manually — nobody does that for more than a week. **Finance Bot takes a different approach**: you just talk.
+With [uv](https://docs.astral.sh/uv/), run the tests from a fresh clone:
 
-_"Spent 500 on groceries"_ — send a voice message to the bot in Telegram. AI transcribes it, parses the amount, guesses the category, and saves the transaction. That's it. At the end of the month, you ask for stats and see where your money went. No spreadsheets, no manual input — just natural conversation.
+```bash
+uv run --python 3.12 --with-requirements requirements-test.txt python -m unittest discover -s tests -v
+```
+
+The tests use real models and SQL queries against a fresh in-memory SQLite
+connection. They check separation of users, currencies and transaction types,
+inclusive date boundaries and empty results. They need no Telegram token,
+Redis, AI account or existing database. PostgreSQL-specific behavior and the
+end-to-end Telegram flow are outside this test suite.
 
 ## How It Works
 
